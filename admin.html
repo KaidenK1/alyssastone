@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Alyssa Stone</title>
+  <link rel="icon" href="/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <!-- login -->
+  <div id="login" class="login" hidden>
+    <form class="login-card" id="loginForm">
+      <div class="logo">AS</div>
+      <h1>Welcome back, Alyssa</h1>
+      <p>Sign in to edit your site.</p>
+      <input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" required autofocus>
+      <button class="btn primary big" type="submit">Sign in</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </div>
+
+  <!-- dashboard -->
+  <div id="dash" hidden>
+    <header class="top">
+      <div class="brand"><span class="logo sm">AS</span><b>Dashboard</b></div>
+      <div class="top-actions">
+        <span class="dirty" id="dirty" hidden>● Unsaved changes</span>
+        <a class="btn ghost" href="/" target="_blank" rel="noopener">View site ↗</a>
+        <button class="btn ghost" id="discard" disabled>Discard</button>
+        <button class="btn primary" id="save" disabled>Publish changes</button>
+        <button class="btn ghost" id="logout" title="Sign out">Sign out</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="editor">
+        <nav class="tabs" id="tabs" role="tablist">
+          <button data-tab="links" class="on">Links</button>
+          <button data-tab="profile">Profile</button>
+          <button data-tab="adult">18+ page</button>
+          <button data-tab="look">Appearance</button>
+          <button data-tab="seo">SEO &amp; Analytics</button>
+          <button data-tab="security">Security</button>
+        </nav>
+        <div id="panel"></div>
+      </section>
+
+      <aside class="preview">
+        <div class="preview-head">
+          <b>Live preview</b>
+          <div class="seg" id="pvSeg"><button data-pv="site" class="on">Site</button><button data-pv="gate">18+ page</button></div>
+        </div>
+        <div class="phone"><iframe id="pvSite" title="Site preview" src="/?preview=1"></iframe><iframe id="pvGate" title="18+ page preview" src="/18" hidden></iframe></div>
+        <p class="hint center">Changes appear here instantly. They go live when you press <b>Publish changes</b>.</p>
+      </aside>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/icons.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
