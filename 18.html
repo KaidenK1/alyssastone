@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--META-->
+  <link rel="icon" href="/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <!--BOOT-->
+  <script>(function(){var t=(window.__SITE__||{}).theme;if(!t)return;var r=document.documentElement.style;r.setProperty('--primary',t.primary);r.setProperty('--primary-dark',t.primaryDark);r.setProperty('--soft',t.soft);r.setProperty('--blush',t.blush);r.setProperty('--text',t.text);})();</script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+  <main class="gate-page"><section class="gate" role="dialog" aria-labelledby="gt" aria-describedby="gm" id="gate"></section></main>
+  <script>
+  (function(){
+    var g=window.__SITE__.adult.gate;
+    function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+    function render(g){
+      document.getElementById('gate').innerHTML=
+        '<div class="gate-mark" aria-hidden="true">18+</div>'+
+        '<h1 id="gt">'+esc(g.title)+'</h1><p id="gm">'+esc(g.message)+'</p>'+
+        '<div class="gate-actions"><button class="gate-btn yes" id="yes" type="button">'+esc(g.confirmLabel)+'</button>'+
+        '<a class="gate-btn no" id="no" href="'+esc(g.backUrl||'/')+'">'+esc(g.backLabel)+'</a></div>'+
+        (g.footnote?'<p class="foot">'+esc(g.footnote)+'</p>':'');
+      document.getElementById('yes').onclick=function(){
+        if(window.parent!==window)return;
+        var inApp=/Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview|Snapchat/i.test(navigator.userAgent);
+        document.getElementById('gt').textContent='Thank you';
+        document.getElementById('gm').textContent='Tap the button below to continue.';
+        document.querySelector('.gate-actions').innerHTML='<a class="gate-btn yes" id="go" href="/go/adult?c=1" target="_blank" rel="noopener noreferrer">'+esc(g.continueLabel||'Click here to continue')+'</a><a class="gate-btn no" href="'+esc(g.backUrl||'/')+'">'+esc(g.backLabel)+'</a>';
+        var f=document.querySelector('.foot'); if(inApp&&g.browserTip){ if(!f){f=document.createElement('p');f.className='foot';document.getElementById('gate').appendChild(f);} f.textContent=g.browserTip; } else if(f){f.remove();}
+      };
+      document.getElementById('no').onclick=function(e){ if(window.parent!==window){e.preventDefault();return;} };
+    }
+    render(g);
+    window.addEventListener('message',function(e){ if(e.origin===location.origin&&e.data&&e.data.type==='as-gate'){render(e.data.gate);var r=document.documentElement.style,t=e.data.theme;if(t){r.setProperty('--primary',t.primary);r.setProperty('--primary-dark',t.primaryDark);r.setProperty('--soft',t.soft);r.setProperty('--blush',t.blush);r.setProperty('--text',t.text);}} });
+    if(window.parent!==window)window.parent.postMessage({type:'as-ready'},location.origin);
+  })();
+  </script>
+</body>
+</html>
